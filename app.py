@@ -1,19 +1,28 @@
 from flask import Flask, jsonify
+from prometheus_flask_exporter import PrometheusMetrics
 import os
 
 app = Flask(__name__)
 
+metrics = PrometheusMetrics(app)
+
+metrics.info(
+    "app_info",
+    "DevOps Portfolio Application",
+    version=os.getenv("APP_VERSION", "1.0.0")
+)
+
 @app.get("/")
 def home():
     return jsonify({
-         "application": "DevOps Portfolio Platform",
-         "status": "running",
-         "version": os.getenv("APP_VERSION", "1.0.0")
-      })
+        "application": "DevOps Portfolio Platform",
+        "status": "running",
+        "version": os.getenv("APP_VERSION", "1.0.0")
+    })
 
 @app.get("/health")
 def health():
-  return jsonify({"status":"healthy"}), 200
+    return jsonify({"status": "healthy"}), 200
 
 if __name__ == "__main__":
-  app.run(host="0.0.0.0", port=5000)
+   app.run(host="0.0.0.0",port=5000)

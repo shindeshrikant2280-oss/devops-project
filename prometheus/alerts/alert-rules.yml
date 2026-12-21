@@ -1,0 +1,29 @@
+groups:
+  - name: devops-api-alerts
+    rules:
+      - alert: DevOpsAPIIsDown
+        expr: up{job="devops-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Devops API is DOWN"
+          description: "The DevOps API has been down for more than 1 minute."
+ 
+      - alert: HighAPIResponseTime
+        expr: rate(flask_http_request_duration_seconds_sum[5m]) / rate(flask_http_request_duration_seconds_count[5m]) >1
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High API response time"
+          description: "API response time is above 1 second."
+      - alert: HighHTTP5xxErrors
+        expr: increase(flask_http_request_total{status=~"5.."}[5m]) > 5
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High HTTP 5xx errors"
+          description: "More than 5 server errors occured in the last 5 minutes."
+
