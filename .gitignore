@@ -13,3 +13,4 @@ docker-compose.yml.backup
 # Temporary verification files
 verify.json
 grafana-data-backup/
+.github/workflows/*.backup
