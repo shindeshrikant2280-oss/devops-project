@@ -3,3 +3,13 @@ __pycache__/
 .pytest_cache/
 *.py[cod]
 .env
+
+# Grafana local backups
+grafana.db.backup
+dashboard-backup.json
+dashboard-payload.json
+docker-compose.yml.backup
+
+# Temporary verification files
+verify.json
+grafana-data-backup/

@@ -24,5 +24,12 @@ def home():
 def health():
     return jsonify({"status": "healthy"}), 200
 
+@app.get("/test_error")
+def test_error():
+    return jsonify({
+        "status": "error",
+        "message": "Intentional test error"
+    }), 500
+
 if __name__ == "__main__":
    app.run(host="0.0.0.0",port=5000)
