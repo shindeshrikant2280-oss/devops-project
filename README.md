@@ -104,138 +104,78 @@ Grafana provides monitoring dashboards for API request rate and memory usage.
 
 ## CI/CD Pipeline
 
-GitHub Actions automates the development workflow.
+GitHub Actions automates the CI/CD workflow whenever code is pushed or a pull request is created for the `main` branch.
 
-### Flask CI Pipeline
+### Advanced Docker CI/CD Pipeline
 
-- Triggered on pushes and pull requests to `main`.
+The pipeline contains two dependent jobs:
+
+**1. Python Tests**
 - Sets up Python 3.12.
-- Installs dependencies.
-- Executes automated Pytest tests.
-
-### Docker CI/CD Pipeline
-
-- Triggered on pushes and pull requests to `main`.
-- Sets up Python 3.12.
+- Installs application dependencies and Pytest.
 - Runs automated tests.
+- All tests must pass before the build job starts.
+
+**2. Docker Build and Security Scan**
 - Builds the Docker image.
+- Scans the image using Trivy.
+- Checks for CRITICAL and HIGH vulnerabilities.
+- Stops the pipeline if qualifying vulnerabilities are detected.
 - Authenticates with Docker Hub using GitHub Secrets.
-- Pushes the Docker image on pushes to `main`.
+- Publishes versioned and `latest` Docker image tags on pushes to `main`.
+
+### Docker Image Tags
+
+- Versioned image: `shreexn/devops-api:<commit-sha>`
+- Latest image: `shreexn/devops-api:latest`
+
+### Security
+
+Trivy scans both operating system and application library vulnerabilities. Unfixed vulnerabilities are ignored by the configured scan policy.
 
 ## Docker Hub
 
-Published Docker image:
+Published Docker image: `shreexn/devops-api:latest`
 
-`shreexn/devops-portfolio-platform:v1`
-
-Pull the image:
+Pull the latest image:
 
 ```bash
-docker pull shreexn/devops-portfolio-platform:v1
+docker pull shreexn/devops-api:latest
 ```
+
+Versioned images are also published using the Git commit SHA.
+
+Docker Hub: https://hub.docker.com/r/shreexn/devops-api
 
 ## Local Setup
 
 ### Prerequisites
 
-- Docker Desktop with WSL2 integration, or Docker Engine and Docker Compose.
-- Git.
-- Ubuntu or another Linux environment.
+- Docker Desktop with WSL2 integration, or Docker Engine
+- Docker Compose
+- Git
 
-### Clone Repository
-
-```bash
-git clone https://github.com/shindeshrikant2280-oss/devops-project.git
-
-cd devops-project
-```
-
-### Start Application
+### Start Services
 
 ```bash
 docker compose up -d --build
 ```
 
-### Check Containers
+### Verify Services
 
 ```bash
 docker compose ps
 ```
 
-### Access Services
-
-| Service | URL |
-|---|---|
-| Flask API | http://localhost:5000 |
-| API Health | http://localhost:5000/health |
-| Prometheus | http://localhost:9090 |
-| Alertmanager | http://localhost:9093 |
-| Grafana | http://localhost:3000 |
-
-### Stop Application
+### Application Health Check
 
 ```bash
-docker compose down
+curl http://localhost:5001/health
 ```
 
-## Testing
+### Monitoring Interfaces
 
-Check API health:
-
-```bash
-curl http://localhost:5000/health
-```
-
-Check Prometheus metrics:
-
-```bash
-curl http://localhost:5000/metrics
-```
-
-Test intentional server error:
-
-```bash
-curl -i http://localhost:5000/test_error
-```
-
-Run automated tests:
-
-```bash
-python -m pytest -v
-```
-
-## Project Learning Outcomes
-
-Through this project, I gained practical experience with:
-
-- Linux and command-line operations.
-- Docker images, containers, and volumes.
-- Docker Compose networking and service management.
-- Flask application deployment.
-- Prometheus monitoring and alert rules.
-- Grafana dashboards.
-- Alertmanager integration.
-- Git and GitHub workflows.
-- GitHub Actions automation.
-- Docker Hub image publishing.
-- Application health checks and troubleshooting.
-
-## Future Improvements
-
-- Kubernetes deployment.
-- Terraform infrastructure automation.
-- Cloud deployment using Microsoft Azure.
-- Advanced security and reliability practices.
-- Improved alert notification integrations.
-
-## Author
-
-**DevOps Portfolio Project**
-
-GitHub: https://github.com/shindeshrikant2280-oss/devops-project
-
-Docker Hub: https://hub.docker.com/u/shreexn
-
----
-
-*Built as a hands-on DevOps engineering portfolio project.*
+- Flask API: http://localhost:5001
+- Prometheus: http://localhost:9090
+- Grafana: http://localhost:3000
+- Alertmanager: http://localhost:9093
