@@ -41,7 +41,7 @@ jobs:
         run: docker build -t shreexn/devops-api:${{ github.sha }} .
 
       - name: Scan with Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: shreexn/devops-api:${{ github.sha }}
           format: table
