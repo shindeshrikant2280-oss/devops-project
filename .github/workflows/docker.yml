@@ -1,39 +1,55 @@
-name: Devops CI/CD Pipeline
+
+name: Advanced Docker CI/CD
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
-  build-test:
+  test:
+    name: Python Tests
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-      
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
- 
+
       - name: Install Dependencies
         run: |
-          pip install -r requirements.txt
-          pip install pytest
+          pip install -r requirements.txt pytest
 
-      - name: Run Automated Tests
-        run: |
-          export PYTHONPATH=$PWD
-          pytest -v
+      - name: Run Tests
+        run: PYTHONPATH=. python -m pytest -v
+
+  build:
+    name: Docker Build and Security Scan
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - uses: actions/checkout@v4
 
       - name: Build Docker Image
-        run: docker build -t shreexn/devops-api:latest .
-      
+        run: docker build -t shreexn/devops-api:${{ github.sha }} .
+
+      - name: Scan with Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: shreexn/devops-api:${{ github.sha }}
+          format: table
+          exit-code: '1'
+          ignore-unfixed: true
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
+
       - name: Login to Docker Hub
         if: github.event_name == 'push'
         uses: docker/login-action@v3
@@ -41,7 +57,13 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Push Docker Image
+      - name: Push Versioned Image
         if: github.event_name == 'push'
-        run: docker push shreexn/devops-api:latest
+        run: docker push shreexn/devops-api:${{ github.sha }}
+
+      - name: Push Latest Image
+        if: github.event_name == 'push'
+        run: |
+          docker tag shreexn/devops-api:${{ github.sha }} shreexn/devops-api:latest
+          docker push shreexn/devops-api:latest
 
