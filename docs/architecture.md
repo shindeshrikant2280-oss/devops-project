@@ -1,4 +1,3 @@
-
 # DevOps Portfolio Platform – Architecture
 
 ## System Architecture
@@ -6,28 +5,26 @@
 ```mermaid
 flowchart TD
     A[Developer] --> B[GitHub Repository]
-
     B --> C[GitHub Actions]
-
-    C --> D[Automated Tests - Pytest]
+    C --> D[Pytest Automated Tests]
     D --> E[Docker Image Build]
-    E --> F[Docker Hub]
+    E --> F[Trivy Security Scan]
+    F --> G[Docker Hub]
 
-    A --> G[Docker Compose - Local Build]
-    subgraph LOCAL["Local Docker Compose Environment"]
-        G --> H[Flask API]
-        I[Gunicorn] --> H
-        H --> J[Docker Healthcheck]
-
-        H --> K[Prometheus Metrics]
-        K --> L[Prometheus]
-
-        L --> M[Alert Rules]
-        M --> N[Alertmanager]
-
-        L --> O[Grafana]
-        O --> P[Monitoring Dashboard]
+    A --> H[Docker Compose]
+    subgraph LOCAL["Local Docker Environment"]
+        H --> I[Flask API]
+        J[Gunicorn] --> I
+        I --> K[Docker Health Check]
+        I --> L[Prometheus Metrics]
+        L --> M[Prometheus]
+        M --> N[Alert Rules]
+        N --> O[Alertmanager]
+        M --> P[Grafana]
+        P --> Q[Monitoring Dashboard]
     end
+
+
 ```
 
 ## Architecture Components
@@ -35,13 +32,14 @@ flowchart TD
 | Component | Responsibility |
 |---|---|
 | GitHub | Source code management |
-| GitHub Actions | Automated CI/CD workflows |
+| GitHub Actions | Automated CI/CD |
 | Pytest | Automated application testing |
 | Docker | Application containerization |
+| Trivy | Container vulnerability scanning |
 | Docker Hub | Docker image registry |
-| Docker Compose | Multi-container orchestration |
+| Docker Compose | Multi-container management |
 | Flask | API application |
-| Gunicorn | Production application server |
+| Gunicorn | Production WSGI server |
 | Prometheus | Metrics collection and alert evaluation |
 | Alertmanager | Alert management |
 | Grafana | Monitoring visualization |
@@ -52,12 +50,19 @@ flowchart TD
 2. Prometheus scrapes metrics every 15 seconds.
 3. Prometheus evaluates configured alert rules.
 4. Alertmanager receives alerts from Prometheus.
-5. Grafana visualizes monitoring metrics.
+5. Grafana queries Prometheus and visualizes monitoring metrics.
 
-## Deployment Flow
+## CI/CD Flow
 
 1. Developer pushes code to GitHub.
-2. GitHub Actions runs automated tests.
-3. Docker workflow builds the application image.
-4. On push to `main`, the workflow authenticates with Docker Hub and pushes the image.
-5. Docker Compose manages the local application and monitoring services.
+2. GitHub Actions runs automated Pytest tests.
+3. Docker builds the application image.
+4. Trivy scans the image for vulnerabilities.
+5. On pushes to main, the workflow publishes versioned and latest images to Docker Hub.
+
+## Local Deployment Flow
+
+1. Docker Compose builds the Flask application image locally.
+2. Gunicorn serves the Flask API.
+3. Docker health checks monitor application health.
+4. Prometheus, Alertmanager and Grafana provide monitoring and alerting.
