@@ -1,12 +1,191 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-     <title>DevOps Project</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevOps Portfolio | Shrikant</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #0b1020;
+    color: white;
+    line-height: 1.6;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #111a30;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+.hero {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #111a30, #312e81, #0b1020);
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 60px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #38bdf8;
+}
+
+.hero p {
+    color: #cbd5e1;
+    font-size: 19px;
+    max-width: 650px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 13px 28px;
+    background: linear-gradient(90deg, #2563eb, #9333ea);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+section {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 32px;
+    margin-bottom: 35px;
+    color: #38bdf8;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #17233d;
+    padding: 28px;
+    border-radius: 14px;
+    border: 1px solid #293b60;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #38bdf8;
+    box-shadow: 0 10px 30px #2563eb33;
+}
+
+.card h3 {
+    color: #a78bfa;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #cbd5e1;
+}
+
+.about {
+    background: #111a30;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #94a3b8;
+    background: #080d19;
+}
+</style>
 </head>
+
 <body>
-     <h1>My First DevOps Deployment </h1>
-     <p>Docker Github CI/CD Cloud </p>
+
+<nav>
+    <div class="logo">DevOps Portfolio</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#skills">Technologies</a>
+        <a href="#project">Project</a>
+        <a href="#about">About</a>
+    </div>
+</nav>
+
+<div class="hero" id="home">
+    <h1>Building <span>Reliable</span> Systems</h1>
+    <p>Welcome to my DevOps Portfolio. Explore my journey in Cloud, Docker, CI/CD, Automation and Monitoring.</p>
+    <a class="btn" href="#project">Explore My Project →</a>
+</div>
+
+<section id="skills">
+    <h2>Technologies & Tools</h2>
+    <div class="cards">
+        <div class="card"><h3>🐳 Docker</h3><p>Containerization and application deployment.</p></div>
+        <div class="card"><h3>⚙️ GitHub Actions</h3><p>Automated CI/CD pipelines.</p></div>
+        <div class="card"><h3>📊 Prometheus</h3><p>Application metrics and monitoring.</p></div>
+        <div class="card"><h3>📈 Grafana</h3><p>Monitoring dashboards and visualization.</p></div>
+        <div class="card"><h3>🚨 Alertmanager</h3><p>Monitoring alerts and notifications.</p></div>
+        <div class="card"><h3>☁️ Cloud</h3><p>Cloud deployment using Render.</p></div>
+    </div>
+</section>
+
+<section class="about" id="project">
+    <h2>Featured Project</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>DevOps Portfolio Platform</h3>
+            <p>A Flask-based application with Docker, automated GitHub Actions CI/CD, Prometheus metrics, Grafana dashboards and alerting.</p>
+            <a class="btn" href="https://devops-portfolio-platform-6gl4.onrender.com" target="_blank">Live Application ↗</a>
+        </div>
+        <div class="card">
+            <h3>Health Monitoring</h3>
+            <p>Application health checks and Prometheus monitoring for service reliability.</p>
+        </div>
+        <div class="card">
+            <h3>Automated Deployment</h3>
+            <p>Automated build and deployment workflow using GitHub Actions and Render.</p>
+        </div>
+    </div>
+</section>
+
+<section id="about">
+    <h2>About Me</h2>
+    <p>I am learning DevOps engineering with a focus on automation, cloud infrastructure, CI/CD and system reliability.</p>
+</section>
+
+<footer>
+    © 2026 DevOps Portfolio | Built with passion for DevOps 🚀
+</footer>
+
 </body>
 </html>
-
-
