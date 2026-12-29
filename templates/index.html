@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shrikant | DevOps Engineer</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#070b18;color:#edf2ff;
+ font-family:Segoe UI,Arial,sans-serif;
+ line-height:1.6;overflow-x:hidden
+}
+:root{--blue:#38bdf8;--purple:#a78bfa;--muted:#9aaac5}
+nav{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:20px 8%;position:sticky;top:0;z-index:10;
+ background:#080d1beF;backdrop-filter:blur(15px);
+ border-bottom:1px solid #ffffff12
+}
+.logo{font-size:22px;font-weight:800;color:var(--blue)}
+nav a{color:#cbd5e1;text-decoration:none;margin-left:25px;font-size:14px}
+nav a:hover{color:var(--blue)}
+.hero{
+ min-height:650px;display:flex;align-items:center;
+ padding:100px 10%;position:relative;
+ background:radial-gradient(ellipse at 80% 30%,#38217a66,transparent 45%),
+ radial-gradient(ellipse at 10% 80%,#07598555,transparent 45%),#080d1b
+}
+.hero-content{max-width:760px;position:relative;z-index:1}
+.tag{
+ display:inline-block;padding:8px 16px;border:1px solid #38bdf855;
+ border-radius:30px;color:var(--blue);font-size:13px;
+ background:#38bdf810;margin-bottom:25px
+}
+.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.12;margin-bottom:22px}
+.gradient{
+ background:linear-gradient(90deg,#38bdf8,#a78bfa,#e879f9);
+ -webkit-background-clip:text;color:transparent
+}
+.hero p{font-size:18px;color:var(--muted);max-width:620px}
+.actions{display:flex;gap:15px;flex-wrap:wrap;margin-top:32px}
+.btn{
+ padding:13px 24px;border-radius:8px;text-decoration:none;
+ font-weight:700;display:inline-block;transition:.3s
+}
+.primary{background:linear-gradient(100deg,#2563eb,#9333ea);color:white}
+.secondary{border:1px solid #52617c;color:white}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px #2563eb44}
+section{padding:90px 9%}
+.section-label{color:var(--blue);font-size:13px;letter-spacing:3px;text-transform:uppercase}
+.section-title{font-size:38px;margin:10px 0 15px}
+.section-desc{color:var(--muted);max-width:680px;margin-bottom:38px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-35px;position:relative;z-index:2;padding:0 9%}
+.stat,.card{
+ background:linear-gradient(145deg,#141f38,#0d1529);
+ border:1px solid #ffffff14;border-radius:16px;padding:25px;
+ transition:.3s
+}
+.stat{text-align:center}
+.stat:hover,.card:hover{transform:translateY(-7px);border-color:#38bdf866}
+.stat h2{font-size:28px;color:var(--blue)}
+.stat p{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card .symbol{font-size:30px;margin-bottom:15px}
+.card h3{font-size:19px;margin-bottom:10px;color:#c4b5fd}
+.card p{font-size:14px;color:var(--muted)}
+.tools{background:#0b1223}
+.project{background:linear-gradient(120deg,#17264a,#201747);border:1px solid #6478b344;border-radius:22px;padding:35px}
+.project h3{font-size:27px;margin-bottom:12px}
+.project p{color:#cbd5e1;max-width:800px}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.pill{padding:7px 13px;border-radius:20px;background:#38bdf81a;color:#7dd3fc;font-size:12px;border:1px solid #38bdf833}
+.workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{padding:22px;background:#121d35;border:1px solid #ffffff12;border-radius:12px;text-align:center}
+.step span{font-size:25px}
+.step h3{font-size:15px;margin:8px 0;color:var(--blue)}
+.step p{font-size:12px;color:var(--muted)}
+.about{background:#0b1223}
+.about-box{max-width:850px;padding:35px;border-left:3px solid var(--blue);background:#121d35;border-radius:0 15px 15px 0}
+.about-box p{color:var(--muted)}
+.contact{text-align:center;background:radial-gradient(ellipse at center,#312e8155,transparent 65%)}
+footer{text-align:center;padding:25px;color:#718096;border-top:1px solid #ffffff12;font-size:13px}
+@media(max-width:800px){
+ nav{padding:16px 5%}nav a{margin-left:10px;font-size:12px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .workflow{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+ nav{flex-direction:column;gap:12px}nav a{margin:0 7px}
+ .hero{padding:80px 7%;min-height:560px}
+ section{padding:65px 7%}
+ .cards{grid-template-columns:1fr}
+ .section-title{font-size:30px}
+ .project{padding:23px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="logo">SHRIKANT.DEV</div>
+ <div>
+  <a href="#home">Home</a>
+  <a href="#skills">Skills</a>
+  <a href="#project">Projects</a>
+  <a href="#about">About</a>
+ </div>
+</nav>
+
+<header class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">● DEVOPS ENGINEERING PORTFOLIO</div>
+  <h1>Building the Future of <span class="gradient">Cloud & Automation</span></h1>
+  <p>Hi, I'm Shrikant. I am developing practical skills in DevOps, CI/CD, containerization, cloud deployment and infrastructure monitoring.</p>
+  <div class="actions">
+   <a href="#project" class="btn primary">Explore Projects →</a>
+   <a href="https://github.com/shindeshrikant2280-oss" target="_blank" class="btn secondary">GitHub ↗</a>
+  </div>
+ </div>
+</header>
+
+<div class="stats">
+ <div class="stat"><h2>Docker</h2><p>Containerization</p></div>
+ <div class="stat"><h2>CI/CD</h2><p>Automation</p></div>
+ <div class="stat"><h2>24/7*</h2><p>Monitoring Design</p></div>
+ <div class="stat"><h2>Cloud</h2><p>Deployment</p></div>
+</div>
+
+<section id="skills">
+ <div class="section-label">MY TOOLKIT</div>
+ <h2 class="section-title">Technologies & Tools</h2>
+ <p class="section-desc">Technologies I am learning and applying through hands-on projects.</p>
+ <div class="cards">
+  <div class="card"><div class="symbol">🐳</div><h3>Docker</h3><p>Containerize applications and manage deployment environments.</p></div>
+  <div class="card"><div class="symbol">⚙️</div><h3>GitHub Actions</h3><p>Automated testing, build and CI/CD workflows.</p></div>
+  <div class="card"><div class="symbol">📊</div><h3>Prometheus</h3><p>Collect application metrics and monitor service health.</p></div>
+  <div class="card"><div class="symbol">📈</div><h3>Grafana</h3><p>Visualize application metrics with monitoring dashboards.</p></div>
+  <div class="card"><div class="symbol">🚨</div><h3>Alertmanager</h3><p>Manage and route monitoring alerts.</p></div>
+  <div class="card"><div class="symbol">☁️</div><h3>Cloud & Linux</h3><p>Linux fundamentals and cloud application deployment.</p></div>
+ </div>
+</section>
+
+<section class="tools" id="project">
+ <div class="section-label">FEATURED WORK</div>
+ <h2 class="section-title">My DevOps Project</h2>
+ <p class="section-desc">A hands-on project bringing application development and DevOps practices together.</p>
+ <div class="project">
+  <h3>🚀 DevOps Portfolio Platform</h3>
+  <p>A Flask-based application packaged with Docker, automated through GitHub Actions, deployed on Render and monitored using Prometheus, Grafana and Alertmanager.</p>
+  <div class="pills">
+   <span class="pill">Python Flask</span><span class="pill">Docker</span>
+   <span class="pill">GitHub Actions</span><span class="pill">Prometheus</span>
+   <span class="pill">Grafana</span><span class="pill">Render</span>
+  </div>
+  <div class="actions">
+   <a class="btn primary" href="https://devops-portfolio-platform-6gl4.onrender.com" target="_blank">Live Application ↗</a>
+   <a class="btn secondary" href="https://github.com/shindeshrikant2280-oss/devops-project" target="_blank">Source Code ↗</a>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="section-label">HOW IT WORKS</div>
+ <h2 class="section-title">CI/CD Workflow</h2>
+ <p class="section-desc">The automated application delivery process used in my project.</p>
+ <div class="workflow">
+  <div class="step"><span>💻</span><h3>01. Code</h3><p>Develop and push code to GitHub.</p></div>
+  <div class="step"><span>⚙️</span><h3>02. Build & Test</h3><p>GitHub Actions runs automated checks.</p></div>
+  <div class="step"><span>🐳</span><h3>03. Deploy</h3><p>Build and deploy the application.</p></div>
+  <div class="step"><span>📊</span><h3>04. Monitor</h3><p>Track metrics and application health.</p></div>
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="section-label">A LITTLE ABOUT ME</div>
+ <h2 class="section-title">Learning. Building. Improving.</h2>
+ <div class="about-box">
+  <p>I am an aspiring DevOps Engineer focused on practical learning and real-world implementation. My interests include cloud infrastructure, automation, containerization, monitoring and Site Reliability Engineering (SRE). I believe in learning by building, testing and improving systems.</p>
+ </div>
+</section>
+
+<section class="contact">
+ <div class="section-label">LET'S CONNECT</div>
+ <h2 class="section-title">Building something better, every day.</h2>
+ <p class="section-desc" style="margin:0 auto">Explore my code and follow my DevOps learning journey.</p>
+ <a class="btn primary" href="https://github.com/shindeshrikant2280-oss" target="_blank">Visit My GitHub ↗</a>
+</section>
+
+<footer>© 2026 Shrikant | DevOps Engineering Portfolio</footer>
+
+</body>
+</html>
