@@ -179,3 +179,18 @@ curl http://localhost:5001/health
 - Prometheus: http://localhost:9090
 - Grafana: http://localhost:3000
 - Alertmanager: http://localhost:9093
+
+## Alert Testing and Recovery
+
+The monitoring and alerting system was tested successfully.
+
+Verified scenarios:
+
+- Prometheus successfully collected Flask application metrics.
+- HTTP 500 errors were generated using the `/test_error` endpoint.
+- HighHTTP5xxErrors alert was triggered after exceeding the configured threshold.
+- Alert transitioned from PENDING to FIRING.
+- Alertmanager successfully received the critical alert.
+- Alert automatically resolved after the error rate returned below the threshold.
+
+**Result:** End-to-end Prometheus alerting and Alertmanager integration verified successfully.
